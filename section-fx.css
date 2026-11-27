@@ -1,0 +1,605 @@
+/* =====================================================================
+   Section FX: animated overlays for the section backdrops, the active
+   navigation item and the section titles.
+   Everything that loops animates only transform / opacity (GPU friendly).
+   ===================================================================== */
+
+/* ---------- shared overlay frame ---------- */
+
+/* Title glows bleed past the column; clip so they never cause sideways scroll
+   (clip, unlike hidden, keeps the sticky backdrops working). */
+main { overflow-x: clip; }
+
+.section-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.rules-intro > .section-fx { z-index: -1; }
+.rewards-backdrop-frame > .section-fx { z-index: 1; }
+
+.rules-backdrop::before { margin-bottom: -100svh; }
+
+.rules-backdrop > .section-fx {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.section-fx canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The stage has the exact size/offset of the "cover" fitted background art,
+   so percentages below point at features in the painting. */
+.fx-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.683cqh);
+  aspect-ratio: 1672 / 941;
+  translate: -50% -50%;
+}
+
+.fx-stage > * {
+  position: absolute;
+  will-change: transform, opacity;
+}
+
+/* Light shaft from above */
+.fx-shaft {
+  top: -6%;
+  left: 50%;
+  width: var(--shaft-w, 18%);
+  height: var(--shaft-h, 78%);
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  background: linear-gradient(to right, transparent, var(--shaft-color) 38%, var(--shaft-core) 50%, var(--shaft-color) 62%, transparent);
+  mask-image: linear-gradient(to bottom, black 8%, #000a 45%, transparent);
+  animation: fx-shaft-breathe 7s ease-in-out infinite;
+}
+
+.fx-shaft-core {
+  --shaft-w: 6%;
+  animation-duration: 3.1s;
+  animation-name: fx-shaft-flicker;
+}
+
+/* Soft radial light source (lanterns, portal, pillar auras) */
+.fx-glow {
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow) 0, color-mix(in srgb, var(--glow) 45%, transparent) 22%, transparent 68%);
+  animation: fx-breathe var(--speed, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.fx-lantern {
+  --size: 13%;
+  --glow: #ffb253b0;
+  animation: fx-flicker 2.3s steps(1, end) var(--delay, 0s) infinite;
+}
+
+.fx-lantern::after {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff1c8, #ffc56e80 40%, transparent 70%);
+  animation: fx-flicker-core 1.37s ease-in-out infinite alternate;
+  content: "";
+}
+
+/* Drifting fog: a 13 KB seamless tile, scrolled with transform only */
+.fx-fog {
+  left: 0;
+  top: var(--y);
+  width: 200%;
+  height: var(--h, 30%);
+  background: url("assets/fx/fog.webp") 0 0 / 50% 100% repeat-x;
+  opacity: var(--opacity, 0.35);
+  animation: fx-fog-drift var(--speed, 70s) linear infinite var(--direction, normal);
+}
+
+/* Floor light sweep */
+.fx-sheen {
+  top: var(--y, 66%);
+  left: 0;
+  width: 45%;
+  height: calc(100% - var(--y, 66%));
+  background: linear-gradient(100deg, transparent 15%, var(--sheen, #9fc2ff2e) 50%, transparent 85%);
+  mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+  animation: fx-sheen-pass var(--speed, 12s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Rules overview tunnel: daylight from the arena spilling toward the viewer */
+.fx-spill {
+  left: 50%;
+  top: 62%;
+  width: 74%;
+  height: 46%;
+  translate: -50% 0;
+  filter: blur(28px);
+  animation: fx-fade-breathe 9s ease-in-out infinite;
+}
+
+/* Clipped inside, blurred outside: the wedge gets soft edges. */
+.fx-spill::before {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(40% 12%, 60% 12%, 96% 100%, 4% 100%);
+  background: radial-gradient(ellipse 40% 80% at 50% 15%, #bcd6ff40, #9cbcf01c 55%, transparent 88%);
+  content: "";
+}
+
+.fx-beam {
+  left: var(--x);
+  top: 63%;
+  width: var(--w, 5%);
+  height: 48%;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  rotate: var(--tilt);
+  background: linear-gradient(to bottom, #d7e6ff59, #b4cdf626 45%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, black 35%, black 65%, transparent),
+    linear-gradient(to bottom, transparent 2%, black 22%);
+  mask-composite: intersect;
+  filter: blur(6px);
+  opacity: 0;
+  animation: fx-beam-drift var(--speed, 11s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.fx-floor-light {
+  left: 50%;
+  top: 92%;
+  width: 46%;
+  height: 16%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #a9c6f24d, #a9c6f214 60%, transparent);
+  animation: fx-breathe 8s ease-in-out infinite;
+  --min: 0.55;
+}
+
+/* A slow cloud shadow passing over the sunlit arena */
+.fx-cloud-shade {
+  left: 39%;
+  top: 61%;
+  width: 22%;
+  height: 26%;
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+}
+
+.fx-cloud-shade::before {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 160%;
+  height: 140%;
+  background: radial-gradient(ellipse 30% 45% at 30% 40%, #050a1466, transparent 70%);
+  animation: fx-cloud-pass 26s linear infinite;
+  content: "";
+}
+
+/* Rune circle on the tribunal floor */
+.fx-ring {
+  left: 50%;
+  top: 89%;
+  width: 46%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: perspective(900px) rotateX(76deg);
+  opacity: 0.7;
+}
+
+.fx-ring::before,
+.fx-ring::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.fx-ring::before {
+  background: url("assets/fx/rune-ring.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 6px #ffb44f) drop-shadow(0 0 18px #ff9a2e99);
+  animation: fx-spin 80s linear infinite, fx-ring-pulse 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.fx-ring::after {
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffc66a55, transparent 65%);
+  animation: fx-breathe 5s ease-in-out infinite;
+}
+
+/* ---------- per-scene tuning ---------- */
+
+.section-fx[data-fx="treasury"] {
+  --shaft-color: #6d93ff38;
+  --shaft-core: #d6e3ff70;
+}
+
+.section-fx[data-fx="tribunal"] {
+  --shaft-color: #7d9cd424;
+  --shaft-core: #c9dafa45;
+  --shaft-w: 34%;
+  --shaft-h: 70%;
+}
+
+.section-fx[data-fx="tribunal"] .fx-shaft-core { --shaft-w: 10%; }
+
+/* ---------- keyframes ---------- */
+
+@keyframes fx-shaft-breathe {
+  0%, 100% { opacity: 0.6; transform: scaleX(0.92) skewX(-1.5deg); }
+  50% { opacity: 1; transform: scaleX(1.08) skewX(1.5deg); }
+}
+
+@keyframes fx-shaft-flicker {
+  0%, 100% { opacity: 0.5; transform: scaleX(0.85); }
+  30% { opacity: 0.95; transform: scaleX(1.1); }
+  55% { opacity: 0.7; }
+  80% { opacity: 1; transform: scaleX(0.95); }
+}
+
+@keyframes fx-breathe {
+  0%, 100% { opacity: var(--min, 0.45); transform: scale(0.94); }
+  50% { opacity: var(--max, 1); transform: scale(1.06); }
+}
+
+@keyframes fx-fade-breathe {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes fx-flicker {
+  0% { opacity: 0.85; transform: scale(1); }
+  12% { opacity: 1; transform: scale(1.04); }
+  19% { opacity: 0.7; transform: scale(0.97); }
+  31% { opacity: 0.95; transform: scale(1.02); }
+  47% { opacity: 0.8; }
+  58% { opacity: 1; transform: scale(1.05); }
+  66% { opacity: 0.75; transform: scale(0.98); }
+  83% { opacity: 0.92; transform: scale(1.01); }
+}
+
+@keyframes fx-flicker-core {
+  from { opacity: 0.55; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes fx-fog-drift {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fx-sheen-pass {
+  0% { transform: translateX(-110%); opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  85%, 100% { transform: translateX(250%); opacity: 0; }
+}
+
+@keyframes fx-beam-drift {
+  0%, 100% { opacity: 0.15; }
+  35% { opacity: 0.9; }
+  60% { opacity: 0.55; }
+  80% { opacity: 1; }
+}
+
+@keyframes fx-cloud-pass {
+  from { transform: translateX(-70%); }
+  to { transform: translateX(60%); }
+}
+
+@keyframes fx-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes fx-ring-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* =====================================================================
+   Navigation: active chapter
+   ===================================================================== */
+
+.chapter-nav-list > li { position: relative; }
+.chapter-nav-link { isolation: isolate; }
+
+/* Gold light plate that unrolls behind the active link */
+.chapter-nav-link::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0.1rem -0.4rem 0.1rem -0.15rem;
+  border-block: 1px solid transparent;
+  border-image: linear-gradient(90deg, #f0c77ecc, #f0c77e3d 55%, transparent 92%) 1;
+  background:
+    linear-gradient(100deg, transparent 38%, #fff4d84d 47%, #ffffff6b 50%, #fff4d84d 53%, transparent 62%) 0 0 / 260% 100% no-repeat,
+    radial-gradient(ellipse 3.2rem 120% at 0.95rem 50%, #ffc86a5c, transparent 75%),
+    linear-gradient(90deg, #c8903e52, #c8903e24 55%, transparent);
+  mask-image: linear-gradient(90deg, black 60%, transparent);
+  opacity: 0;
+  transform-origin: 0 50%;
+  scale: 0.15 1;
+  content: "";
+}
+
+.chapter-nav-link[aria-current="location"]::after {
+  opacity: 1;
+  scale: 1 1;
+}
+
+/* Embers drifting up off the active plate */
+.chapter-nav-list > li:has(> .chapter-nav-link[aria-current="location"])::before,
+.chapter-nav-list > li:has(> .chapter-nav-link[aria-current="location"])::after {
+  position: absolute;
+  z-index: 0;
+  top: 0.4rem;
+  left: 0.6rem;
+  width: 9rem;
+  height: 1.9rem;
+  background:
+    radial-gradient(circle 2px at 12% 80%, #ffe2a2, transparent),
+    radial-gradient(circle 1.5px at 34% 95%, #ffd38a, transparent),
+    radial-gradient(circle 2px at 58% 85%, #fff0c6, transparent),
+    radial-gradient(circle 1.5px at 81% 92%, #ffcf7e, transparent);
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.chapter-nav-list > li:has(> .chapter-nav-link[aria-current="location"])::after {
+  left: 1.6rem;
+  width: 7.5rem;
+  scale: -1 1;
+}
+
+/* Current rule inside the "Jump to a rule" list */
+.rules-index a { position: relative; isolation: isolate; }
+
+.rules-index a::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.05rem 0 0.05rem 0;
+  border-left: 2px solid #f0c77e;
+  background: linear-gradient(90deg, #c8903e47, #c8903e12 70%, transparent);
+  box-shadow: inset 6px 0 10px -6px #ffd58a;
+  opacity: 0;
+  transform-origin: 0 50%;
+  scale: 0 1;
+  content: "";
+}
+
+.rules-index a[aria-current="location"]::before { opacity: 1; scale: 1 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-nav-link::after {
+    transition: scale 650ms cubic-bezier(0.16, 1, 0.3, 1), opacity 350ms ease;
+  }
+
+  .chapter-nav-link[aria-current="location"]::after {
+    animation: nav-plate-sweep 4.6s ease-in-out 0.5s infinite;
+  }
+
+  .chapter-nav-link[aria-current="location"]::before {
+    animation: nav-waypoint-pulse 2.8s ease-in-out infinite;
+  }
+
+  .chapter-nav-list > li:has(> .chapter-nav-link[aria-current="location"])::before {
+    animation: nav-embers 3.2s ease-out infinite;
+  }
+
+  .chapter-nav-list > li:has(> .chapter-nav-link[aria-current="location"])::after {
+    animation: nav-embers 3.2s ease-out 1.6s infinite;
+  }
+
+  .rules-index a::before { transition: scale 450ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease; }
+  .rules-index a[aria-current="location"]::before { animation: nav-rule-glow 2.6s ease-in-out infinite; }
+}
+
+@keyframes nav-plate-sweep {
+  0% { background-position: 130% 0, 0 0, 0 0; }
+  55%, 100% { background-position: -30% 0, 0 0, 0 0; }
+}
+
+@keyframes nav-waypoint-pulse {
+  0%, 100% { filter: grayscale(0) drop-shadow(0 0 2px #ffe4aa) drop-shadow(0 0 6px #eac17288); }
+  50% { filter: grayscale(0) brightness(1.25) drop-shadow(0 0 4px #fff0c8) drop-shadow(0 0 14px #f0c46ee0); }
+}
+
+@keyframes nav-embers {
+  0% { opacity: 0; transform: translateY(0.35rem); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-1.1rem); }
+}
+
+@keyframes nav-rule-glow {
+  0%, 100% { box-shadow: inset 6px 0 10px -6px #ffd58a99; }
+  50% { box-shadow: inset 10px 0 14px -6px #ffd58a; }
+}
+
+/* =====================================================================
+   Section titles
+   Burn-in: the title materialises from an overexposed, defocused flash,
+   a soft light plate swells in behind it, a thin flare streak passes
+   through it, then a gold gleam travels across the letters now and then.
+   ===================================================================== */
+
+.rule h3 {
+  position: relative;
+  width: fit-content;
+  background: linear-gradient(100deg, #edf2f8 0 42%, #fff3d6 47%, #ffffff 50%, #ffe0a0 53%, #edf2f8 58% 100%) 100% 0 / 320% 100% no-repeat;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 7px #05070bdd);
+}
+
+/* Gold image titles (REWARDS, TOURNAMENT RULES). The light effects live on
+   .title-art, which wraps only the gold lettering, so nothing sits behind the
+   silver eyebrow line. */
+.title-art {
+  position: relative;
+  isolation: isolate;
+  display: block;
+}
+
+.title-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 11px #05070bcd);
+}
+
+.rewards-header h2 {
+  margin: 0 auto;
+  width: clamp(13rem, 34vw, 27rem);
+  line-height: 0;
+  text-shadow: none;
+}
+
+/* Light plate behind the gold lettering */
+.title-art::before,
+.rule h3::before {
+  position: absolute;
+  z-index: -1;
+  inset: -45% -14%;
+  background: radial-gradient(closest-side, #f6c97a45, #c9923f1f 55%, transparent);
+  opacity: 0.55;
+  pointer-events: none;
+  content: "";
+}
+
+.rule h3::before {
+  inset: -60% -12% -60% -6%;
+  background: radial-gradient(closest-side, #f6c97a38, #c9923f14 55%, transparent);
+}
+
+/* Flare streak through the lettering */
+.title-art::after,
+.rule h3::after {
+  position: absolute;
+  z-index: -1;
+  top: 56%;
+  left: -10%;
+  right: -10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffd99070 25%, #fff8e6 50%, #ffd99070 75%, transparent);
+  box-shadow: 0 0 10px #ffc46aaa;
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+}
+
+.rule h3::after {
+  top: auto;
+  bottom: -0.32rem;
+  left: 0;
+  right: -15%;
+  height: 1px;
+  background: linear-gradient(90deg, #ffd990, #ffd99055 45%, transparent);
+  opacity: 0.55;
+  transform-origin: 0 50%;
+}
+
+/* Gleam that runs across the gold letters, masked to their shape */
+.title-gleam {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 40%, #fff6dd 48%, #ffffff 50%, #ffe5ad 52%, transparent 60%) 100% 0 / 320% 100% no-repeat;
+  mask: var(--title-mask) center / 100% 100% no-repeat;
+  -webkit-mask: var(--title-mask) center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.rules-intro .title-art { --title-mask: url("assets/tournament-rules-gold.webp"); }
+.rewards-header .title-art { --title-mask: url("assets/rewards-gold.webp"); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rule-active h3 {
+    animation:
+      title-burn-in 1.7s cubic-bezier(0.16, 1, 0.3, 1) both,
+      title-gleam 9s ease-in-out 1.2s infinite;
+  }
+
+  .fx-title-in .title-art img { animation: title-burn-in-image 1.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .fx-title-in .title-gleam { animation: title-gleam 9s ease-in-out 1.3s infinite; }
+  .rules-intro h1.fx-title-in .rules-eyebrow { animation: title-burn-in-eyebrow 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+
+  .fx-title-in .title-art::before,
+  .rule-active h3::before {
+    animation:
+      title-plate-in 2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both,
+      title-plate-breathe 6s ease-in-out 2.3s infinite;
+  }
+
+  .fx-title-in .title-art::after {
+    animation: title-flare 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+  }
+
+  .rule-active h3::after {
+    animation: title-underline 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+  }
+
+  .fx-ready :is(.rules-intro h1, .rewards-header h2):not(.fx-title-in) :is(.title-art img, .rules-eyebrow) { opacity: 0; }
+}
+
+@keyframes title-burn-in {
+  0% { opacity: 0; filter: brightness(4.5) blur(5px) drop-shadow(0 2px 7px #05070b00); letter-spacing: 0.1em; }
+  35% { opacity: 1; }
+  100% { opacity: 1; filter: brightness(1) blur(0) drop-shadow(0 2px 7px #05070bdd); }
+}
+
+@keyframes title-burn-in-image {
+  0% { opacity: 0; filter: brightness(4.5) blur(6px) drop-shadow(0 5px 11px #05070b00); transform: scale(1.035); }
+  35% { opacity: 1; }
+  100% { opacity: 1; filter: brightness(1) blur(0) drop-shadow(0 5px 11px #05070bcd); transform: none; }
+}
+
+@keyframes title-burn-in-eyebrow {
+  0% { opacity: 0; filter: brightness(3) blur(3px); letter-spacing: 0.24em; }
+  100% { opacity: 1; filter: brightness(1) blur(0); }
+}
+
+@keyframes title-plate-in {
+  0% { opacity: 0; transform: scale(0.6, 0.4); }
+  40% { opacity: 1; }
+  100% { opacity: 0.55; transform: none; }
+}
+
+@keyframes title-plate-breathe {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.04, 1.1); }
+}
+
+@keyframes title-flare {
+  0% { opacity: 0; transform: scaleX(0.05); }
+  25% { opacity: 1; }
+  60% { opacity: 0.8; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.15); }
+}
+
+@keyframes title-underline {
+  0% { opacity: 0; transform: scaleX(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0.55; transform: scaleX(1); }
+}
+
+@keyframes title-gleam {
+  0% { background-position: 100% 0; }
+  22%, 100% { background-position: 0% 0; }
+}

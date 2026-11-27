@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="100%"><stop stop-color="#fff2bc"/><stop offset=".28" stop-color="#e8c781"/><stop offset=".52" stop-color="#9c632f"/><stop offset=".73" stop-color="#f4d68e"/><stop offset="1" stop-color="#a86b32"/></linearGradient></defs>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="bevel">
+    <g stroke="#4c2b16" stroke-width="3" transform="translate(0 .6)"><path d="M9.5 5.5h13V12c0 4.2-3 7.9-6.5 9-3.5-1.1-6.5-4.8-6.5-9V5.5Zm0 3H4.6v2.4c0 3.7 2.5 5.8 6.1 6.4m11.8-8.8h4.9v2.4c0 3.7-2.5 5.8-6.1 6.4M16 21v4m-3.6 0h7.2l1.6 2v.6H10.8V27l1.6-2ZM16 9l2.3 2.3-2.3 2.3-2.3-2.3L16 9Z"/></g>
+    <g stroke="url(#gold)" stroke-width="2.15"><path d="M9.5 5.5h13V12c0 4.2-3 7.9-6.5 9-3.5-1.1-6.5-4.8-6.5-9V5.5Zm0 3H4.6v2.4c0 3.7 2.5 5.8 6.1 6.4m11.8-8.8h4.9v2.4c0 3.7-2.5 5.8-6.1 6.4M16 21v4m-3.6 0h7.2l1.6 2v.6H10.8V27l1.6-2ZM16 9l2.3 2.3-2.3 2.3-2.3-2.3L16 9Z"/></g>
+  </g>
+</svg>

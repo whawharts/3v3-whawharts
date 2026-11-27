@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <title>3v3 Champions | Aion Overdose</title>
+  <link rel="stylesheet" href="assets/fonts/source-sans-3.css">
+  <link rel="stylesheet" href="assets/fonts/marcellus.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rewards.css">
+  <link rel="stylesheet" href="section-fx.css">
+  <noscript><style>.hero-fighter-pair, .hero-title, .hero-subtitle { opacity: 1 !important; } .hero-camera { transform: none !important; }</style></noscript>
+  <script src="hero-reveal.js" defer></script>
+  <script src="chapter-scroll.js" defer></script>
+  <script src="section-fx.js" defer></script>
+</head>
+<body>
+  <nav class="chapter-nav" aria-label="Tournament navigation">
+    <details class="chapter-menu" open>
+      <summary class="chapter-menu-toggle">
+        <img src="assets/icons/chapter-waypoint.svg" alt="" width="32" height="24">
+        <span>Sections</span>
+      </summary>
+      <ul class="chapter-nav-list">
+        <li><a class="chapter-nav-link" href="#champions" aria-current="location">3v3 Champions</a></li>
+        <li><a class="chapter-nav-link" href="#tournament-rewards">Rewards</a></li>
+        <li><a class="chapter-nav-link" href="#rules-introduction">Rules Overview</a></li>
+        <li>
+          <a class="chapter-nav-link" href="#tournament-rules">Tournament Rules</a>
+          <details class="rules-index">
+            <summary>Jump to a rule <img src="assets/icons/chevron.svg" alt="" width="16" height="16"></summary>
+            <ul>
+              <li><a href="#team-registration">1. Team Registration</a></li>
+              <li><a href="#team-composition">2. Team Composition</a></li>
+              <li><a href="#lineup-and-substitutions">3. Lineup and Substitutions</a></li>
+              <li><a href="#match-start">4. Match Start</a></li>
+              <li><a href="#round-interval-and-grace-time">5. Round Interval and Grace Time</a></li>
+              <li><a href="#disconnections">6. Disconnections</a></li>
+              <li><a href="#combat-rules">7. Combat Rules</a></li>
+              <li><a href="#equipment-skills-and-consumables">8. Equipment, Skills, and Consumables</a></li>
+              <li><a href="#bugs-exploits-and-cheating">9. Bugs, Exploits, and Cheating</a></li>
+              <li><a href="#outside-interference">10. Outside Interference</a></li>
+              <li><a href="#stalling">11. Stalling</a></li>
+              <li><a href="#match-results">12. Match Results</a></li>
+              <li><a href="#no-shows-and-delays">13. No-Shows and Delays</a></li>
+              <li><a href="#match-fixing">14. Match Fixing</a></li>
+              <li><a href="#player-conduct">15. Player Conduct</a></li>
+              <li><a href="#disputes">16. Disputes</a></li>
+              <li><a href="#penalties">17. Penalties</a></li>
+              <li><a href="#tournament-admin-decisions">Tournament Admin Decisions</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+    <section class="tournament-hero" id="champions" aria-label="3v3 Champions" tabindex="-1">
+      <div class="hero-fighters" aria-hidden="true">
+        <div class="hero-fighter-frame">
+          <img class="hero-fighter-pair hero-rear" src="assets/fighters-rear.webp" alt="" width="3200" height="2000">
+          <img class="hero-fighter-pair hero-middle" src="assets/fighters-middle.webp" alt="" width="3200" height="2000">
+          <img class="hero-fighter-pair hero-lead" src="assets/fighters-lead.webp" alt="" width="3200" height="2000">
+        </div>
+      </div>
+      <div class="hero-camera" aria-hidden="true">
+        <img class="hero-backdrop" src="assets/tournament-amphitheater.webp" alt="" width="1672" height="941" fetchpriority="high">
+        <div class="hero-effects">
+          <div class="hero-faction-effects hero-elyos-effects">
+            <img class="hero-effects-still" src="assets/elyos-effects.webp" alt="" width="1920" height="1200">
+            <video class="hero-effects-video" muted playsinline loop preload="none" data-src="assets/elyos-effects.webm" width="1440" height="900"></video>
+          </div>
+          <div class="hero-faction-effects hero-asmodian-effects">
+            <img class="hero-effects-still" src="assets/asmodian-effects.webp" alt="" width="1920" height="1200">
+            <video class="hero-effects-video" muted playsinline loop preload="none" data-src="assets/asmodian-effects.webm" width="1440" height="900"></video>
+          </div>
+          <div class="hero-title-plane hero-rays">
+            <img src="assets/champions-title-rays.webp" alt="" width="1920" height="240">
+          </div>
+        </div>
+      </div>
+      <div class="hero-title-plane hero-title" aria-hidden="true">
+        <img class="hero-title-poster" src="assets/champions-title-v2.webp" alt="" width="1920" height="1080">
+        <video class="hero-title-video" muted playsinline preload="none" data-src="assets/champions-title-v2.webm" data-preview-src="assets/champions-title-v2.mp4" width="1920" height="1080"></video>
+      </div>
+      <p class="hero-subtitle">Aion Overdose PvP Tournament</p>
+      <a class="chapter-arrow hero-next" href="#tournament-rewards" aria-label="Scroll to tournament rewards">
+        <img src="assets/icons/chevron.svg" alt="" width="30" height="30">
+      </a>
+    </section>
+
+    <section class="tournament-rewards" id="tournament-rewards" aria-labelledby="rewards-title" tabindex="-1">
+      <div class="rewards-backdrop" aria-hidden="true">
+        <div class="rewards-backdrop-frame">
+          <img src="assets/rewards/treasury-backdrop.webp" alt="" width="1672" height="941" loading="lazy">
+          <div class="section-fx" data-fx="treasury" aria-hidden="true">
+            <div class="fx-stage">
+              <div class="fx-shaft"></div>
+              <div class="fx-shaft fx-shaft-core"></div>
+              <div class="fx-glow" style="--x: 21%; --y: 50%; --size: 26%; --glow: #3f7dff4d; --speed: 5.5s"></div>
+              <div class="fx-glow" style="--x: 79%; --y: 50%; --size: 26%; --glow: #3f7dff4d; --speed: 5.5s; --delay: -2.7s"></div>
+              <div class="fx-glow" style="--x: 50%; --y: 55%; --size: 30%; --glow: #8fb3ff38; --speed: 7s"></div>
+              <div class="fx-fog" style="--y: 62%; --h: 30%; --opacity: 0.22; --speed: 90s"></div>
+              <div class="fx-sheen" style="--y: 68%; --speed: 11s"></div>
+            </div>
+            <canvas></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="rewards-inner">
+        <header class="rewards-header">
+          <h2 id="rewards-title"><span class="title-art"><img src="assets/rewards-gold.webp" alt="Rewards" width="1340" height="208"><span class="title-gleam" aria-hidden="true"></span></span></h2>
+          <img src="assets/icons/ornament-seal-divider.svg" alt="" width="198" height="19">
+        </header>
+
+        <article class="reward-feature" aria-labelledby="champion-rewards-title">
+          <div class="reward-art">
+            <img src="assets/rewards/champion-triad.webp" alt="" width="1200" height="800">
+          </div>
+          <div class="reward-feature-copy">
+            <h3 id="champion-rewards-title">3v3 Champions</h3>
+            <p class="reward-bubble"><span>In-Game Bubble Title</span><strong>Triad of Valor</strong></p>
+            <ul class="reward-list">
+              <li><span><b>1</b> Special Emissary / Ambassador Accessories</span><small>Each member</small></li>
+              <li><span><b>1,000</b> Reward Credits</span><small>Each member</small></li>
+              <li><span><b>1,000</b> Petra Medals</span><small>Each member</small></li>
+              <li><span><b>1,000</b> Ancient Coin</span><small>Each member</small></li>
+              <li><span><b>500</b> Blood Marks</span></li>
+              <li><span>Legendary Title <b>(30 days)</b></span><small>Each member</small></li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="reward-placements">
+          <article class="reward-card reward-first" aria-labelledby="first-rewards-title">
+            <div class="reward-card-copy">
+              <h3 id="first-rewards-title"><img src="assets/icons/reward-first.svg" alt="" width="40" height="40">1st Placer</h3>
+              <ul class="reward-list">
+                <li><span><b>1</b> Dark Lord Weapon Box</span><small>Each member</small></li>
+                <li><span><b>500</b> Reward Credits</span><small>Each member</small></li>
+                <li><span><b>750</b> Petra Medals</span><small>Each member</small></li>
+                <li><span><b>750</b> Ancient Coin</span><small>Each member</small></li>
+                <li><span><b>250</b> Blood Marks</span><small>Each member</small></li>
+                <li><span>Aion's Chosen Title <b>(30 days)</b></span><small>Each member</small></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="reward-card reward-second" aria-labelledby="second-rewards-title">
+            <div class="reward-card-copy">
+              <h3 id="second-rewards-title"><img src="assets/icons/reward-second.svg" alt="" width="40" height="40">2nd Placer</h3>
+              <ul class="reward-list">
+                <li><span><b>1</b> Dark Lord Armor Box</span><small>Each member</small></li>
+                <li><span><b>250</b> Reward Credits</span><small>Each member</small></li>
+                <li><span><b>500</b> Petra Medals</span><small>Each member</small></li>
+                <li><span><b>500</b> Ancient Coin</span><small>Each member</small></li>
+                <li><span><b>200</b> Blood Marks</span><small>Each member</small></li>
+                <li><span>Aion's Chosen Title <b>(30 days)</b></span><small>Each member</small></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="reward-card reward-third" aria-labelledby="third-rewards-title">
+            <div class="reward-card-copy">
+              <h3 id="third-rewards-title"><img src="assets/icons/reward-third.svg" alt="" width="40" height="40">3rd Placer</h3>
+              <ul class="reward-list">
+                <li><span><b>200</b> Reward Credits</span><small>Each member</small></li>
+                <li><span><b>250</b> Petra Medals</span><small>Each member</small></li>
+                <li><span><b>250</b> Ancient Coin</span><small>Each member</small></li>
+                <li><span><b>100</b> Blood Marks</span><small>Each member</small></li>
+                <li><span>Aion's Chosen Title <b>(15 days)</b></span><small>Each member</small></li>
+              </ul>
+            </div>
+          </article>
+          <article class="reward-card reward-participation" aria-labelledby="participant-rewards-title">
+            <div class="reward-card-copy">
+              <h3 id="participant-rewards-title"><img src="assets/icons/reward-participant.svg" alt="" width="40" height="40">Participant Rewards</h3>
+              <ul class="reward-list">
+                <li><span><b>100</b> Reward Credits</span><small>Each member</small></li>
+                <li><span><b>200</b> Petra Medals</span><small>Each member</small></li>
+                <li><span><b>200</b> Ancient Coin</span><small>Each member</small></li>
+                <li><span><b>2,000,000</b> Kinah</span><small>Each member</small></li>
+                <li><span>Aion's Chosen Title <b>(7 days)</b></span><small>Each member</small></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="rules-intro" id="rules-introduction" aria-labelledby="rules-title" tabindex="-1">
+      <div class="section-fx" data-fx="entrance" aria-hidden="true">
+        <div class="fx-stage">
+          <div class="fx-glow" style="--x: 50%; --y: 73%; --size: 30%; --glow: #a9c8ff47; --speed: 9s; --min: 0.6"></div>
+          <div class="fx-cloud-shade"></div>
+          <div class="fx-spill"></div>
+          <div class="fx-beam" style="--x: 42%; --tilt: 28deg; --w: 4%; --speed: 13s"></div>
+          <div class="fx-beam" style="--x: 47%; --tilt: 11deg; --w: 6%; --speed: 10s; --delay: -4s"></div>
+          <div class="fx-beam" style="--x: 53%; --tilt: -12deg; --w: 5%; --speed: 12s; --delay: -7s"></div>
+          <div class="fx-beam" style="--x: 58%; --tilt: -27deg; --w: 4%; --speed: 14s; --delay: -2s"></div>
+          <div class="fx-floor-light"></div>
+          <div class="fx-fog" style="--y: 60%; --h: 26%; --opacity: 0.14; --speed: 120s; --direction: reverse"></div>
+          <div class="fx-fog" style="--y: 76%; --h: 30%; --opacity: 0.26; --speed: 85s"></div>
+          <div class="fx-glow fx-lantern" style="--x: 8.9%; --y: 62%"></div>
+          <div class="fx-glow fx-lantern" style="--x: 90.8%; --y: 62%; --delay: -1.1s"></div>
+        </div>
+        <canvas></canvas>
+      </div>
+      <div class="rules-intro-content">
+        <h1 id="rules-title">
+          <span class="rules-eyebrow">AION OVERDOSE 3V3 PVP</span>
+          <span class="title-art">
+            <img src="assets/tournament-rules-gold.webp" alt="TOURNAMENT RULES" width="2112" height="208">
+            <span class="title-gleam" aria-hidden="true"></span>
+          </span>
+        </h1>
+        <p>Please read all rules before registering. By participating in the tournament, your team agrees to follow these rules and the instructions of the Tournament Admins.</p>
+      </div>
+    </section>
+
+    <section class="rules-section" id="tournament-rules" aria-labelledby="rules-section-title" tabindex="-1">
+      <h2 class="visually-hidden" id="rules-section-title">Rules by topic</h2>
+      <div class="rules-backdrop" aria-hidden="true">
+        <div class="section-fx" data-fx="tribunal">
+          <div class="fx-stage">
+            <div class="fx-shaft"></div>
+            <div class="fx-shaft fx-shaft-core"></div>
+            <div class="fx-glow" style="--x: 6%; --y: 82%; --size: 34%; --glow: #2f74ff40; --speed: 6s"></div>
+            <div class="fx-glow" style="--x: 94%; --y: 82%; --size: 34%; --glow: #ff2a2040; --speed: 6s; --delay: -3s"></div>
+            <div class="fx-ring"></div>
+            <div class="fx-fog" style="--y: 38%; --h: 34%; --opacity: 0.16; --speed: 120s"></div>
+            <div class="fx-fog" style="--y: 72%; --h: 32%; --opacity: 0.3; --speed: 80s; --direction: reverse"></div>
+            <div class="fx-glow fx-lantern" style="--x: 11.1%; --y: 56.5%"></div>
+            <div class="fx-glow fx-lantern" style="--x: 88.8%; --y: 56.5%; --delay: -0.9s"></div>
+          </div>
+          <canvas></canvas>
+        </div>
+      </div>
+      <div class="rules-layout">
+        <div class="rules-list">
+          <section class="rule" id="team-registration" aria-labelledby="team-registration-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="team-registration-title"><img class="rule-icon" src="assets/icons/engraved-teams.svg" alt="" width="32" height="32">1. TEAM REGISTRATION</h3>
+              <p>Each team consists of <strong>4 registered players</strong>:</p>
+              <ul>
+                <li>3 Main Players</li>
+                <li>1 Substitute</li>
+              </ul>
+              <p>Only registered players and characters may participate.</p>
+              <p>Players must use the character and class registered for the tournament.</p>
+              <p>Account sharing, character swapping, or allowing another person to play your character is prohibited.</p>
+              <p>Team members cannot be changed after registration closes unless approved by the Tournament Admin due to exceptional circumstances.</p>
+            </div>
+          </section>
+          <section class="rule" id="team-composition" aria-labelledby="team-composition-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="team-composition-title"><img class="rule-icon" src="assets/icons/engraved-teams.svg" alt="" width="32" height="32">2. TEAM COMPOSITION</h3>
+              <p>Your active 3-player lineup may only contain <strong>one class from each Main Class</strong>.</p>
+              <ul class="class-list">
+                <li><strong>Warrior:</strong> Gladiator | Templar</li>
+                <li><strong>Scout:</strong> Ranger | Assassin</li>
+                <li><strong>Mage:</strong> Sorcerer | Spiritmaster</li>
+                <li><strong>Priest:</strong> Cleric | Chanter</li>
+                <li><strong>Technist:</strong> Gunslinger | Aethertech</li>
+                <li><strong>Muse:</strong> Songweaver</li>
+              </ul>
+              <div class="lineup-examples">
+                <div>
+                  <h4>Allowed examples:</h4>
+                  <ul>
+                    <li>Gladiator + Cleric + Sorcerer</li>
+                    <li>Templar + Ranger + Songweaver</li>
+                    <li>Aethertech + Spiritmaster + Chanter</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>Not allowed:</h4>
+                  <ul>
+                    <li>Gladiator + Templar + Cleric</li>
+                    <li>Cleric + Chanter + Ranger</li>
+                    <li>Ranger + Assassin + Sorcerer</li>
+                  </ul>
+                </div>
+              </div>
+              <p>The substitute must also follow this restriction when entering the active lineup.</p>
+            </div>
+          </section>
+          <section class="rule" id="lineup-and-substitutions" aria-labelledby="lineup-and-substitutions-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="lineup-and-substitutions-title"><img class="rule-icon" src="assets/icons/engraved-teams.svg" alt="" width="32" height="32">3. LINEUP AND SUBSTITUTIONS</h3>
+              <p>Teams must lock their 3-player lineup before the first match of each stage.</p>
+              <p>Each team is allowed a maximum of <strong>1 substitution per stage</strong>.</p>
+              <p>A substitution replaces one active player with the team&#x27;s registered substitute.</p>
+              <p><strong>No substitutions</strong> are allowed during an ongoing round.</p>
+              <p>After using your substitution, no additional player swaps are allowed until the next stage.</p>
+              <p>The new lineup must still follow the Main Class restriction.</p>
+              <p>Players cannot switch characters or classes to bypass these rules.</p>
+              <p>Tournament stages may include Eliminations, Quarter-Finals, Semi-Finals, and Finals.</p>
+            </div>
+          </section>
+          <section class="rule" id="match-start" aria-labelledby="match-start-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="match-start-title"><img class="rule-icon" src="assets/icons/engraved-combat.svg" alt="" width="32" height="32">4. MATCH START</h3>
+              <p>Players must remain in their starting positions until instructed by the Host.</p>
+              <p>The fight begins only after the <strong>GO / FIGHT</strong> signal.</p>
+              <p>Do not attack, charge, pull, debuff, or advance toward the opposing team before the signal.</p>
+              <p>False starts may result in a <strong>round loss</strong>. Repeated or intentional violations may result in <strong>disqualification</strong>.</p>
+            </div>
+          </section>
+          <section class="rule" id="round-interval-and-grace-time" aria-labelledby="round-interval-and-grace-time-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="round-interval-and-grace-time-title"><img class="rule-icon" src="assets/icons/engraved-schedule.svg" alt="" width="32" height="32">5. ROUND INTERVAL AND GRACE TIME</h3>
+              <p>There will normally be a <strong>2-minute interval</strong> between rounds.</p>
+              <p>Each team receives a total of <strong>5 minutes of grace time for the entire tournament</strong> for:</p>
+              <ul>
+                <li>Disconnections</li>
+                <li>Client crashes</li>
+                <li>Technical problems</li>
+                <li>Emergency breaks</li>
+                <li>Preparation issues</li>
+              </ul>
+              <p>Once your grace time reaches 0, the tournament will no longer wait for your team.</p>
+              <p>Grace time cannot be intentionally used to wait for skill, item, or buff cooldowns.</p>
+              <p>If your team cannot field 3 eligible players after exhausting its grace time, the match may be forfeited.</p>
+            </div>
+          </section>
+          <section class="rule" id="disconnections" aria-labelledby="disconnections-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="disconnections-title"><img class="rule-icon" src="assets/icons/engraved-schedule.svg" alt="" width="32" height="32">6. DISCONNECTIONS</h3>
+              <p>After the GO / FIGHT signal:</p>
+              <ul>
+                <li><strong>The round continues</strong> even if a player disconnects.</li>
+                <li>Remaining teammates must continue fighting.</li>
+                <li>A disconnected player may continue if they reconnect during the same round.</li>
+                <li>Individual internet, PC, or client problems normally do not qualify for a restart.</li>
+              </ul>
+              <p>A restart may only be ordered when the Tournament Admin confirms a server-side or tournament-wide technical problem that significantly affected the match.</p>
+            </div>
+          </section>
+          <section class="rule" id="combat-rules" aria-labelledby="combat-rules-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="combat-rules-title"><img class="rule-icon" src="assets/icons/engraved-combat.svg" alt="" width="32" height="32">7. COMBAT RULES</h3>
+              <p><strong>The following are not allowed:</strong></p>
+              <ul>
+                <li>Flying inside the arena</li>
+                <li>Resurrecting defeated teammates</li>
+                <li>Divine Power (DP) skills</li>
+                <li>Third-party or outside player buffs</li>
+                <li>Leaving the designated arena</li>
+                <li>Exploiting terrain, walls, objects, elevation, or inaccessible areas</li>
+                <li>Intentionally becoming unreachable or untargetable</li>
+                <li>Using prohibited or exploited items or mechanics</li>
+              </ul>
+              <p>Once defeated, a player is considered eliminated for that round.</p>
+              <p>Shadow Walk is allowed for a <strong>maximum of 30 seconds</strong>.</p>
+              <p>If Shadow Walk is already active when the match begins, the 30-second timer starts from the GO / FIGHT signal.</p>
+            </div>
+          </section>
+          <section class="rule" id="equipment-skills-and-consumables" aria-labelledby="equipment-skills-and-consumables-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="equipment-skills-and-consumables-title"><img class="rule-icon" src="assets/icons/engraved-combat.svg" alt="" width="32" height="32">8. EQUIPMENT, SKILLS, AND CONSUMABLES</h3>
+              <p><strong>Unless specifically restricted, players may use normal:</strong></p>
+              <ul>
+                <li>Equipment and weapons</li>
+                <li>Manastones and enchantments</li>
+                <li>Stigma setups</li>
+                <li>Food and scrolls</li>
+                <li>Potions and legal consumables</li>
+                <li>Normal class skills</li>
+              </ul>
+              <p>Players may change equipment, weapons, stigmas, and setups between rounds, but may not delay the tournament while doing so.</p>
+              <p><strong>The following remain prohibited:</strong></p>
+              <ul>
+                <li>Resurrection items</li>
+                <li>Bugged or exploited items</li>
+                <li>Duplicated or illegally obtained items</li>
+                <li>Items that activate prohibited tournament mechanics</li>
+              </ul>
+              <p>Tournament Admins may restrict an item or mechanic during the event if a previously unknown exploit or serious bug is discovered.</p>
+            </div>
+          </section>
+          <section class="rule" id="bugs-exploits-and-cheating" aria-labelledby="bugs-exploits-and-cheating-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="bugs-exploits-and-cheating-title"><img class="rule-icon" src="assets/icons/engraved-rules.svg" alt="" width="32" height="32">9. BUGS, EXPLOITS, AND CHEATING</h3>
+              <p><strong>Knowingly abusing any unintended mechanic is prohibited</strong>, including:</p>
+              <ul>
+                <li>Skill bugs</li>
+                <li>Item bugs</li>
+                <li>Damage exploits</li>
+                <li>Cooldown exploits</li>
+                <li>Animation exploits</li>
+                <li>Terrain exploits</li>
+                <li>Invulnerability exploits</li>
+                <li>Targeting exploits</li>
+                <li>Arena bugs</li>
+              </ul>
+              <p>If you discover a possible exploit, report it instead of using it.</p>
+              <p><strong>Unauthorized third-party software is strictly prohibited</strong>, including:</p>
+              <ul>
+                <li>Hacks or cheats</li>
+                <li>Combat automation</li>
+                <li>Speed manipulation</li>
+                <li>Skill manipulation</li>
+                <li>Packet manipulation</li>
+                <li>Modified clients that provide an unfair advantage</li>
+              </ul>
+              <p>Serious cheating or intentional exploitation may result in immediate tournament disqualification and additional account penalties.</p>
+            </div>
+          </section>
+          <section class="rule" id="outside-interference" aria-labelledby="outside-interference-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="outside-interference-title"><img class="rule-icon" src="assets/icons/engraved-rules.svg" alt="" width="32" height="32">10. OUTSIDE INTERFERENCE</h3>
+              <p>Spectators and outside players must not interfere with matches.</p>
+              <p>They may not:</p>
+              <ul>
+                <li>Buff or heal participants</li>
+                <li>Attack or debuff participants</li>
+                <li>Enter the combat area</li>
+                <li>Use skills that affect the match</li>
+                <li>Intentionally obstruct participants</li>
+              </ul>
+              <p>If outside interference significantly affects a round, Tournament Admins may order a restart.</p>
+              <p>A team found intentionally coordinating outside interference may be penalized or disqualified.</p>
+            </div>
+          </section>
+          <section class="rule" id="stalling" aria-labelledby="stalling-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="stalling-title"><img class="rule-icon" src="assets/icons/engraved-combat.svg" alt="" width="32" height="32">11. STALLING</h3>
+              <p>Normal PvP tactics such as kiting, retreating, repositioning, temporarily hiding, and defensive play are allowed.</p>
+              <p>However, intentionally avoiding combat indefinitely or abusing the arena solely to delay the match is prohibited.</p>
+              <p>Examples include:</p>
+              <ul>
+                <li>Permanently hiding without attempting to fight</li>
+                <li>Continuously leaving the combat area</li>
+                <li>Using terrain to avoid all engagement</li>
+                <li>Refusing to engage for an unreasonable amount of time</li>
+              </ul>
+              <p>The Host may order players to re-engage.</p>
+              <p>Ignoring repeated instructions may result in a round loss.</p>
+            </div>
+          </section>
+          <section class="rule" id="match-results" aria-labelledby="match-results-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="match-results-title"><img class="rule-icon" src="assets/icons/engraved-trophy.svg" alt="" width="32" height="32">12. MATCH RESULTS</h3>
+              <p>A round is won when <strong>all 3 opposing players</strong> have been defeated.</p>
+              <p>The tournament format may use:</p>
+              <ul>
+                <li>Best-of-1</li>
+                <li>Best-of-3</li>
+                <li>Best-of-5</li>
+              </ul>
+              <p>The format for each stage will be announced before the tournament.</p>
+              <p>If an unexpected technical issue prevents a clear result, Tournament Admins may order a rematch.</p>
+            </div>
+          </section>
+          <section class="rule" id="no-shows-and-delays" aria-labelledby="no-shows-and-delays-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="no-shows-and-delays-title"><img class="rule-icon" src="assets/icons/engraved-schedule.svg" alt="" width="32" height="32">13. NO-SHOWS AND DELAYS</h3>
+              <p>Teams must be ready when called.</p>
+              <p>If your team cannot field 3 eligible players, your remaining grace time will begin.</p>
+              <p>If the team is still incomplete after its grace time expires, the match may be declared a <strong>forfeit</strong>.</p>
+            </div>
+          </section>
+          <section class="rule" id="match-fixing" aria-labelledby="match-fixing-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="match-fixing-title"><img class="rule-icon" src="assets/icons/engraved-bracket.svg" alt="" width="32" height="32">14. MATCH FIXING</h3>
+              <p>Any attempt to manipulate tournament results is prohibited.</p>
+              <p>This includes:</p>
+              <ul>
+                <li>Intentionally losing</li>
+                <li>Arranging match outcomes</li>
+                <li>Giving another team a free win</li>
+                <li>Colluding with opponents</li>
+                <li>Manipulating bracket results</li>
+                <li>Trading wins for rewards or favors</li>
+              </ul>
+              <p>Players involved may be disqualified and lose tournament rewards.</p>
+            </div>
+          </section>
+          <section class="rule" id="player-conduct" aria-labelledby="player-conduct-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="player-conduct-title"><img class="rule-icon" src="assets/icons/engraved-rules.svg" alt="" width="32" height="32">15. PLAYER CONDUCT</h3>
+              <p>Follow the Tournament Host&#x27;s instructions at all times.</p>
+              <p>Harassment, excessive disruption, intentionally delaying matches, or repeatedly ignoring staff instructions may result in penalties.</p>
+              <p>Competitive banter is allowed as long as it follows the Aion Overdose community rules.</p>
+            </div>
+          </section>
+          <section class="rule" id="disputes" aria-labelledby="disputes-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="disputes-title"><img class="rule-icon" src="assets/icons/engraved-rules.svg" alt="" width="32" height="32">16. DISPUTES</h3>
+              <p>If you believe a rule was violated, <strong>notify the Tournament Host as soon as possible</strong>.</p>
+              <p>Useful evidence includes:</p>
+              <ul>
+                <li>Video recordings</li>
+                <li>Stream footage</li>
+                <li>Screenshots</li>
+                <li>Timestamps</li>
+                <li>Server logs</li>
+              </ul>
+              <p>Whenever possible, disputes should be reported before the team&#x27;s next match.</p>
+              <p>False accusations or intentionally misleading evidence may also result in penalties.</p>
+            </div>
+          </section>
+          <section class="rule" id="penalties" aria-labelledby="penalties-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="penalties-title"><img class="rule-icon" src="assets/icons/engraved-rules.svg" alt="" width="32" height="32">17. PENALTIES</h3>
+              <p>Depending on the violation, Tournament Admins may issue:</p>
+              <p class="penalty-sequence"><strong>Warning</strong> -&gt; <strong>Round Loss</strong> -&gt; <strong>Match Loss</strong> -&gt; <strong>Forfeit</strong> -&gt; <strong>Disqualification</strong></p>
+              <p>Serious offenses such as hacking, intentional exploits, account sharing, or match fixing may result in immediate disqualification without warning and possible additional account sanctions.</p>
+            </div>
+          </section>
+          <section class="rule" id="tournament-admin-decisions" aria-labelledby="tournament-admin-decisions-title" tabindex="-1">
+            <div class="rule-content">
+              <h3 id="tournament-admin-decisions-title"><img class="rule-icon" src="assets/icons/engraved-rules.svg" alt="" width="32" height="32">TOURNAMENT ADMIN DECISIONS</h3>
+              <p>Not every possible situation can be covered by written rules.</p>
+              <p>Tournament Admins may make rulings for unexpected situations based on the rules, available evidence, server logs, and the circumstances of the match.</p>
+              <p>Tournament Admin decisions regarding tournament matches <strong>are final</strong>.</p>
+              <p>If an unforeseen bug, exploit, or game mechanic is discovered, the rules may be clarified during the tournament and will apply consistently to all remaining teams.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

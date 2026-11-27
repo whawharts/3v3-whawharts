@@ -1,0 +1,193 @@
+.tournament-rewards {
+  --reward-silver: #e6eaf1;
+  --reward-muted: #aeb9c7;
+  --reward-card: #121820b3;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  padding: clamp(2rem, 5vh, 4rem) var(--page-gutter);
+  min-height: 100svh;
+  background: var(--chapter-bg);
+}
+
+.rewards-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rewards-backdrop-frame {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+.rewards-backdrop-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rewards-backdrop::after,
+.rewards-backdrop-frame::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.rewards-backdrop::after {
+  background: linear-gradient(to bottom, var(--chapter-bg), transparent 13rem, transparent calc(100% - 15rem), var(--chapter-bg));
+}
+
+.rewards-backdrop-frame::after {
+  background:
+    linear-gradient(to bottom, #0d101735, transparent 24%, #0d10174a 86%),
+    radial-gradient(ellipse at center, #0d10175c, #0d10171a 76%);
+}
+
+.rewards-inner {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+}
+
+.rewards-header {
+  margin-bottom: clamp(0.85rem, 2.6vh, 1.5rem);
+  text-align: center;
+}
+
+.rewards-header h2 {
+  margin: 0;
+  color: #edf2f8;
+  font: 400 clamp(1.8rem, 4vw, 3.65rem)/1.08 var(--section-title-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px #05070b;
+  text-wrap: balance;
+}
+
+.rewards-header img {
+  display: block;
+  width: min(10.75rem, 45%);
+  height: auto;
+  margin: 0.55rem auto 0;
+}
+
+.reward-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 4.4fr) minmax(0, 5.6fr);
+  border: 1px solid #c6a16a58;
+  background: var(--reward-card);
+}
+
+.reward-feature {
+  box-shadow: 0 1.25rem 4.5rem #090b1370;
+}
+
+.reward-art {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #10141a;
+}
+
+.reward-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reward-feature .reward-art::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 64%, var(--reward-card));
+  pointer-events: none;
+  content: "";
+}
+
+.reward-feature-copy {
+  min-width: 0;
+  padding: clamp(0.9rem, 2.2vw, 1.6rem);
+}
+
+.tournament-rewards h3 {
+  margin: 0;
+  color: var(--reward-accent, #f0ce92);
+  font: 400 clamp(1.55rem, 2.6vw, 2.4rem)/1.15 Marcellus, Georgia, serif;
+}
+
+.reward-bubble {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.55rem 0 0.4rem;
+  color: var(--reward-muted);
+  font-size: 0.84rem;
+}
+
+.reward-bubble strong {
+  color: var(--reward-silver);
+  font: 400 clamp(1.2rem, 1.9vw, 1.7rem)/1.15 Marcellus, Georgia, serif;
+}
+
+.reward-list {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reward-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-block: 0.34rem;
+  border-bottom: 1px solid #c0c7d020;
+  color: var(--reward-silver);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.reward-list li:last-child { border-bottom: 0; }
+.reward-list b { color: var(--reward-accent, #f0ce92); font-weight: 650; font-variant-numeric: tabular-nums; }
+.reward-list small { color: var(--reward-muted); font-size: 0.73rem; white-space: nowrap; }
+
+.reward-placements {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.reward-card {
+  border: 1px solid #b8c0c846;
+  background: var(--reward-card);
+}
+
+.reward-card-copy { padding: 0.65rem 0.8rem 0.8rem; }
+.reward-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+}
+
+.reward-card h3 img { flex: 0 0 auto; width: 2.25rem; height: 2.25rem; }
+.reward-card .reward-list li { font-size: 0.875rem; }
+.reward-first { --reward-accent: #edc88c; }
+.reward-second { --reward-accent: #c1d6e7; }
+.reward-third { --reward-accent: #dbab84; }
+.reward-participation { --reward-accent: #d7dfed; }
+
+@media (max-width: 1080px) {
+  .reward-placements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 630px) {
+  .reward-feature, .reward-placements { grid-template-columns: minmax(0, 1fr); }
+  .reward-art { aspect-ratio: 16 / 9; }
+  .reward-feature .reward-art::after { background: linear-gradient(to bottom, transparent 76%, var(--reward-card)); }
+}

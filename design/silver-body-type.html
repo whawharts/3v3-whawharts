@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1010">
+  <title>Source Sans 3 in Silver | 3v3 Champions</title>
+  <link rel="stylesheet" href="../assets/fonts/source-sans-3.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      color: #d6dce6;
+      background: #0c1010;
+      --muted: #aeb9c7;
+      --gold: #dcc494;
+      --line: #c8a57541;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; }
+
+    main {
+      width: min(100% - 2.25rem, 56rem);
+      margin: clamp(2rem, 8vw, 5rem) auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 clamp(1.5rem, 5vw, 2.5rem);
+    }
+
+    .context {
+      margin: 0 0 0.55rem;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 650;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.7rem, 8vw, 4.9rem);
+      font-weight: 650;
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+
+    .palette, .meta {
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .glyphs {
+      display: grid;
+      gap: 0.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(1.05rem, 3.6vw, 1.7rem);
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    p { margin: 0; }
+
+    .samples {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .sample {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+      border: 1px solid var(--line);
+      background: #14191b;
+      padding: 1.15rem;
+    }
+
+    .sample h2 {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 650;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .body-copy { font-size: 1.0625rem; line-height: 1.52; }
+    .ui-label { font-weight: 650; font-size: 1.125rem; }
+    .time { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 610px) {
+      .samples { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="context">3v3 Champions</p>
+      <h1>Source Sans 3</h1>
+      <p class="palette">Silver #D6DCE6 · Muted silver #AEB9C7</p>
+    </header>
+
+    <section class="glyphs" aria-label="Alphabet and numeral sample">
+      <p>ABCDEFGHIJKLM NOPQRSTUVWXYZ</p>
+      <p>abcdefghijklm nopqrstuvwxyz</p>
+      <p>0123456789</p>
+    </section>
+
+    <section class="samples" aria-label="Tournament text examples">
+      <article class="sample">
+        <h2>Body copy · 17px / 400</h2>
+        <p class="body-copy">Check the bracket for your team’s next match and review the rules before entering the arena.</p>
+      </article>
+      <article class="sample">
+        <h2>UI label · 18px / 650</h2>
+        <p class="ui-label">Tournament rules</p>
+        <p class="ui-label">View bracket</p>
+      </article>
+      <article class="sample">
+        <h2>Time · 20px / 600</h2>
+        <p class="time">19:30</p>
+        <p class="meta">Sample match time</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

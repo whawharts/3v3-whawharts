@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3v3 Champions Silver Type Sheet</title>
+  <link rel="stylesheet" href="../assets/fonts/source-sans-3.css">
+  <link rel="stylesheet" href="../assets/fonts/marcellus.css">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    @font-face {
+      font-family: Cinzel;
+      src: url("../assets/fonts/cinzel-medium.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("../assets/fonts/cormorant-garamond-semibold.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Spectral;
+      src: url("../assets/fonts/spectral-medium.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+    body { background: #0e1219; }
+    .type-sheet {
+      width: min(100% - 2.5rem, 66rem);
+      margin: clamp(2rem, 6vw, 4.5rem) auto;
+    }
+    .sheet-context {
+      margin: 0 0 0.5rem;
+      color: #dcbf88;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .type-sheet h1 {
+      margin: 0;
+      color: #f0f3f7;
+      font: 400 clamp(2.3rem, 5vw, 3.8rem)/1.05 Marcellus, Georgia, serif;
+    }
+    .context-preview {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      min-height: clamp(14rem, 31vw, 21rem);
+      margin-top: 1.6rem;
+      padding: 1.2rem;
+      border: 1px solid #adb9c235;
+      background:
+        linear-gradient(#101620ad, #101620e5),
+        url("../assets/tournament-amphitheater.webp") center 55% / cover;
+    }
+    .preview-title {
+      display: block;
+      width: min(100%, 41rem);
+      height: auto;
+      margin: clamp(-2.7rem, -4vw, -1.5rem) auto clamp(-5.5rem, -7.2vw, -2.15rem);
+    }
+    .context-preview .hero-subtitle {
+      position: static;
+      width: 100%;
+      translate: none;
+    }
+    .type-sheet h2 {
+      margin: 2rem 0 0.7rem;
+      color: #edf2f8;
+      font-size: 1.15rem;
+      letter-spacing: 0.025em;
+    }
+    .type-grid, .ornament-grid {
+      display: grid;
+      gap: 0.7rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .type-swatch, .ornament-link, .control-swatch {
+      border: 1px solid #adb9c23c;
+      background: #151b24;
+    }
+    .type-swatch { padding: 1rem 1.2rem 1.2rem; }
+    .type-swatch.applied { border-color: #ac8b5a; }
+    .swatch-name {
+      margin: 0;
+      color: #aeb9c7;
+      font-size: 0.85rem;
+    }
+    .sample-line {
+      margin: 0.55rem 0 0;
+      color: #edf2f8;
+      font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+      line-height: 1.22;
+      letter-spacing: 0.025em;
+      text-wrap: balance;
+    }
+    .marcellus { font-family: Marcellus, Georgia, serif; }
+    .cormorant { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+    .cinzel { font-family: Cinzel, Georgia, serif; font-weight: 500; }
+    .spectral { font-family: Spectral, Georgia, serif; font-weight: 500; }
+    .control-swatch {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      padding: 0.8rem 1rem;
+    }
+    .control-swatch .plain {
+      border-color: transparent;
+      background: transparent;
+    }
+    .ornament-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .ornament-link {
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 0.5rem;
+      min-height: 6.25rem;
+      padding: 0.6rem;
+      color: #d6dce6;
+      font-size: 0.82rem;
+      text-align: center;
+      text-decoration: none;
+    }
+    .ornament-link:hover { border-color: #c4ab7d; }
+    .ornament-link:focus-visible { outline: 2px solid #e6edf4; outline-offset: 2px; }
+    .ornament-link img { width: min(100%, 8rem); height: 2rem; object-fit: contain; }
+    @media (max-width: 650px) {
+      .type-grid { grid-template-columns: 1fr; }
+      .ornament-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <main class="type-sheet">
+    <header>
+      <p class="sheet-context">3v3 Champions</p>
+      <h1>Silver subtitle type</h1>
+    </header>
+
+    <div class="context-preview">
+      <img class="preview-title" src="../assets/champions-title-v2.webp" alt="3v3 Champions" width="1920" height="1080">
+      <p class="hero-subtitle">Aion Overdose PvP Tournament</p>
+    </div>
+
+    <section aria-labelledby="type-options">
+      <h2 id="type-options">Font options</h2>
+      <ul class="type-grid">
+        <li class="type-swatch applied"><p class="swatch-name">Marcellus · 400 · On the hero</p><p class="sample-line marcellus">Aion Overdose PvP Tournament</p></li>
+        <li class="type-swatch"><p class="swatch-name">Cormorant Garamond · 600</p><p class="sample-line cormorant">Aion Overdose PvP Tournament</p></li>
+        <li class="type-swatch"><p class="swatch-name">Cinzel · 500</p><p class="sample-line cinzel">Aion Overdose PvP Tournament</p></li>
+        <li class="type-swatch"><p class="swatch-name">Spectral · 500</p><p class="sample-line spectral">Aion Overdose PvP Tournament</p></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="navigation-samples">
+      <h2 id="navigation-samples">Navigation arrows</h2>
+      <div class="control-swatch">
+        <a class="chapter-arrow plain" href="../index.html" aria-label="Open the tournament hero"><img src="../assets/icons/chevron.svg" alt="" width="28" height="28"></a>
+        <a class="chapter-arrow arrow-up" href="../index.html#rules-introduction" aria-label="Open the rules introduction"><img src="../assets/icons/chevron.svg" alt="" width="28" height="28"></a>
+        <a class="chapter-arrow arrow-left" href="../index.html#team-registration" aria-label="Open Team Registration"><img src="../assets/icons/chevron.svg" alt="" width="28" height="28"></a>
+        <a class="chapter-arrow arrow-right" href="../index.html#team-composition" aria-label="Open Team Composition"><img src="../assets/icons/chevron.svg" alt="" width="28" height="28"></a>
+      </div>
+    </section>
+
+    <section aria-labelledby="ornament-samples">
+      <h2 id="ornament-samples">Ornaments</h2>
+      <ul class="ornament-grid">
+        <li><a class="ornament-link" href="../assets/icons/ornament-silver-lance.svg"><img src="../assets/icons/ornament-silver-lance.svg" alt="">Silver lance</a></li>
+        <li><a class="ornament-link" href="../assets/icons/ornament-seal-divider.svg"><img src="../assets/icons/ornament-seal-divider.svg" alt="">Seal divider</a></li>
+        <li><a class="ornament-link" href="../assets/icons/ornament-frame-corner.svg"><img src="../assets/icons/ornament-frame-corner.svg" alt="">Frame corner</a></li>
+        <li><a class="ornament-link" href="../assets/icons/ornament-section-marker.svg"><img src="../assets/icons/ornament-section-marker.svg" alt="">Section marker</a></li>
+        <li><a class="ornament-link" href="../assets/icons/ornament-starburst.svg"><img src="../assets/icons/ornament-starburst.svg" alt="">Starburst</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
